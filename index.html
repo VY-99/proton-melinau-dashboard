@@ -8,73 +8,51 @@
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: 'Segoe UI', Arial, sans-serif; background: #F0FDF4; color: #1E293B; min-height: 100vh; }
-
 .header { background: linear-gradient(135deg,#15803D,#166534); padding: 18px 24px; color: white; }
-.header-title { font-size: 20px; font-weight: 700; }
-.header-sub { font-size: 12px; opacity: 0.75; margin-top: 2px; }
 .header-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; max-width: 1100px; margin: 0 auto; }
-.btn-refresh { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.35); color: white; border-radius: 8px; padding: 7px 16px; font-size: 13px; font-weight: 600; cursor: pointer; }
-
+.header-title { font-size: 20px; font-weight: 700; }
+.header-sub { font-size: 11px; opacity: 0.7; margin-top: 2px; }
+.btn-action { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.35); color: white; border-radius: 8px; padding: 7px 16px; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; }
 .body { max-width: 1100px; margin: 0 auto; padding: 20px 16px; }
-
-/* KPI CARDS */
-.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 24px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 24px; }
 .kpi-card { background: white; border-radius: 12px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); border-top: 4px solid #E2E8F0; text-align: center; }
 .kpi-val { font-size: 32px; font-weight: 800; margin-bottom: 4px; }
-.kpi-label { font-size: 12px; color: #64748B; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.kpi-label { font-size: 11px; color: #64748B; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
 .kpi-sub { font-size: 11px; color: #94A3B8; margin-top: 4px; }
-
-/* CHARTS GRID */
 .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-bottom: 24px; }
 .chart-card { background: white; border-radius: 12px; padding: 18px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
-.chart-title { font-size: 14px; font-weight: 700; color: #1E293B; margin-bottom: 14px; }
-
-/* SA TABLE */
+.chart-title { font-size: 14px; font-weight: 700; margin-bottom: 14px; }
 .table-card { background: white; border-radius: 12px; padding: 18px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); margin-bottom: 16px; overflow-x: auto; }
 .table-title { font-size: 14px; font-weight: 700; margin-bottom: 14px; }
-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 600px; }
 th { background: #F8FAFC; padding: 10px 12px; text-align: left; font-weight: 700; color: #64748B; font-size: 11px; text-transform: uppercase; border-bottom: 2px solid #E2E8F0; }
 td { padding: 10px 12px; border-bottom: 1px solid #F1F5F9; }
 tr:last-child td { border-bottom: none; }
 tr:hover td { background: #F8FAFC; }
 .rate-bar { height: 6px; background: #E2E8F0; border-radius: 3px; margin-top: 4px; }
-.rate-fill { height: 6px; background: #16A34A; border-radius: 3px; transition: width 0.5s; }
-
+.rate-fill { height: 6px; background: #16A34A; border-radius: 3px; }
 .badge { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
-.badge-renewed { background: #DCFCE7; color: #166534; }
-.badge-quoted { background: #EDE9FE; color: #5B21B6; }
-.badge-sent { background: #DBEAFE; color: #1E40AF; }
-.badge-pending { background: #FEF9C3; color: #854D0E; }
-.badge-nr { background: #FEE2E2; color: #991B1B; }
-
 .empty { text-align: center; padding: 40px; color: #94A3B8; font-size: 14px; }
-.loading { text-align: center; padding: 60px; color: #64748B; }
 .footer { text-align: center; font-size: 11px; color: #94A3B8; margin-top: 20px; padding-bottom: 20px; }
-.last-updated { font-size: 11px; color: rgba(255,255,255,0.7); margin-top: 4px; }
-
-@media (max-width: 500px) { .body { padding: 12px; } .kpi-val { font-size: 24px; } }
+.btn-export { background: #166534; color: white; border: none; border-radius: 8px; padding: 8px 16px; font-size: 13px; font-weight: 700; cursor: pointer; }
 </style>
 </head>
 <body>
-
 <div class="header">
   <div class="header-top">
     <div>
       <div style="font-size:10px;letter-spacing:2px;opacity:0.75;text-transform:uppercase;">Proton Melinau Auto Likas · e-Gate Branch</div>
       <div class="header-title">📊 Renewal Performance Dashboard</div>
-      <div class="last-updated" id="last-updated">Loading...</div>
+      <div class="header-sub" id="last-updated">Loading...</div>
     </div>
-    <div style="display:flex;gap:8px;align-items:center;">
-      <a href="https://proton-melinau-renewal.netlify.app" style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:white;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:600;text-decoration:none;">📋 Back to App</a>
-      <button class="btn-refresh" onclick="fetchData()">🔄 Refresh</button>
+    <div style="display:flex;gap:8px;">
+      <a href="https://vy-99.github.io/proton-melinau-renewal/" class="btn-action">📋 Back to App</a>
+      <button class="btn-action" onclick="fetchData()">🔄 Refresh</button>
     </div>
   </div>
 </div>
-
 <div class="body">
-  <div id="main-content">
-    <div class="loading">⏳ Loading data from Google Sheets...</div>
-  </div>
+  <div id="main-content"><div class="empty">⏳ Loading data from Google Sheets...</div></div>
 </div>
 
 <script>
@@ -82,9 +60,8 @@ const API_KEY  = "AIzaSyAzX-jkMLLokqyXcQCgnrC8XOgJY5esXu8";
 const SHEET_ID = "1rXpbGSiyByQZk8QMmViZ4n5RFEMaJm3MBY-QG7-5luI";
 const SHEET    = "CUSTOMER DATA";
 const BASE     = `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}`;
-
 let customers = [];
-let charts = {};
+let chartObjs = {};
 
 function getExpiryDate(expiry) {
   if (!expiry) return "-";
@@ -92,72 +69,37 @@ function getExpiryDate(expiry) {
   return expiry.trim();
 }
 
-function getMonthLabel(dateStr) {
-  if (!dateStr || dateStr === "-") return "Unknown";
-  const months = {1:"Jan",2:"Feb",3:"Mar",4:"Apr",5:"May",6:"Jun",7:"Jul",8:"Aug",9:"Sep",10:"Oct",11:"Nov",12:"Dec"};
-  const parts = dateStr.split("/");
-  if (parts.length === 3) return (months[parseInt(parts[1])] || "?") + " " + parts[2];
-  const p = dateStr.trim().split(" ");
-  if (p.length >= 3) return p[1] + " " + p[2];
-  return dateStr;
-}
-
 function getMonthKey(dateStr) {
   if (!dateStr || dateStr === "-") return "Unknown";
-  const parts = dateStr.split("/");
-  if (parts.length === 3) return parts[2] + "-" + String(parseInt(parts[1])).padStart(2,"0");
-  const months = {jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
-  const p = dateStr.trim().split(" ");
-  if (p.length >= 3) {
-    const m = months[p[1].toLowerCase().slice(0,3)];
-    return p[2] + "-" + String(m).padStart(2,"0");
-  }
+  const p = dateStr.split("/");
+  if (p.length === 3) return p[2] + "-" + String(parseInt(p[1])).padStart(2,"0");
+  const mn = {jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+  const pp = dateStr.trim().split(" ");
+  if (pp.length >= 3) { const m = mn[pp[1].toLowerCase().slice(0,3)]; return pp[2]+"-"+String(m).padStart(2,"0"); }
   return "Unknown";
 }
 
-// ── Clean currency string ─────────────────────────────────────────────────────
-function cleanNumber(val) {
-  if (!val) return 0;
-  const cleaned = String(val).replace(/[^0-9.]/g, "");
-  const num = parseFloat(cleaned);
-  return isNaN(num) ? 0 : num;
+function getMonthLabel(dateStr) {
+  const mn = ["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const p = dateStr.split("/");
+  if (p.length === 3) return mn[parseInt(p[1])] + " " + p[2];
+  const pp = dateStr.trim().split(" ");
+  if (pp.length >= 3) return pp[1] + " " + pp[2];
+  return dateStr;
 }
 
-// ── Export Quotation Report to Excel (CSV) ────────────────────────────────────
-function exportToExcel() {
-  const quotedList2 = customers.filter(c =>
-    [c.zurich, c.sompo, c.generali, c.etiqa, c.allianz].some(v => v && cleanNumber(v) > 0)
-  );
-  if (!quotedList2.length) { alert("No quotation data to export."); return; }
+function cleanNum(val) {
+  if (!val) return 0;
+  const n = parseFloat(String(val).replace(/[^0-9.]/g,""));
+  return isNaN(n) ? 0 : n;
+}
 
-  const headers = ["Customer Name","Plate","Expiry","SA Name","Sum Insured","NCD","Zurich","Sompo","Generali","Etiqa","Allianz","Confirmed Insurer","Status"];
-  const rows = quotedList2.map(c => [
-    c.name, c.plate, getExpiryDate(c.expiry), c.sa_name,
-    c.suminsured, c.ncd,
-    c.zurich ? cleanNumber(c.zurich).toFixed(2) : "",
-    c.sompo ? cleanNumber(c.sompo).toFixed(2) : "",
-    c.generali ? cleanNumber(c.generali).toFixed(2) : "",
-    c.etiqa ? cleanNumber(c.etiqa).toFixed(2) : "",
-    c.allianz ? cleanNumber(c.allianz).toFixed(2) : "",
-    c.confirmed_insurer || "",
-    c.status
-  ]);
-
-  const csvContent = [headers, ...rows]
-    .map(row => row.map(cell => `"${(cell||"").toString().replace(/"/g,'""')}"`).join(","))
-    .join("\n");
-
-  const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "Quotation_Report_" + new Date().toLocaleDateString().replace(/\//g,"-") + ".csv";
-  a.click();
-  URL.revokeObjectURL(url);
+function hasQuote(c) {
+  return [c.zurich,c.sompo,c.generali,c.etiqa,c.allianz].some(v => v && cleanNum(v) > 0);
 }
 
 async function fetchData() {
-  document.getElementById("main-content").innerHTML = '<div class="loading">⏳ Loading data...</div>';
+  document.getElementById("main-content").innerHTML = '<div class="empty">⏳ Loading data from Google Sheets...</div>';
   try {
     const range = encodeURIComponent(`${SHEET}!A1:P300`);
     const res = await fetch(`${BASE}/values/${range}?key=${API_KEY}&valueRenderOption=FORMATTED_VALUE`);
@@ -166,7 +108,7 @@ async function fetchData() {
     const rows = data.values || [];
     if (rows.length < 2) { customers = []; render(); return; }
     const hdrs = rows[0].map(h => h.toLowerCase().trim());
-    customers = rows.slice(1).map((row, i) => {
+    customers = rows.slice(1).map((row,i) => {
       const obj = { _row: i+2 };
       hdrs.forEach((h,j) => obj[h] = row[j] || "");
       if (!obj.status) obj.status = "Pending";
@@ -175,321 +117,227 @@ async function fetchData() {
     document.getElementById("last-updated").textContent = "Last updated: " + new Date().toLocaleTimeString();
     render();
   } catch(e) {
-    document.getElementById("main-content").innerHTML = `<div class="empty">❌ Failed to load data: ${e.message}<br><small>Make sure your Google Sheet is shared as Anyone with link → Editor</small></div>`;
-    console.error("Fetch error:", e);
+    document.getElementById("main-content").innerHTML = `<div class="empty">❌ Failed to load: ${e.message}</div>`;
   }
 }
 
 function render() {
-  // ── Compute KPIs ──────────────────────────────────────────────────────────
-  const total    = customers.length;
-  const pending  = customers.filter(c => c.status === "Pending").length;
-  const sent     = customers.filter(c => c.status === "Sent").length;
-  const qreq     = customers.filter(c => c.status === "Quote Requested").length;
-  const quoted   = customers.filter(c => c.status === "Quoted").length;
-  const sentToC  = customers.filter(c => c.status === "Sent to Customer").length;
-  const renewed  = customers.filter(c => c.status === "Renewed").length;
-  const noResp   = customers.filter(c => c.status === "No Response").length;
-  const contacted = sent + qreq + quoted + renewed + noResp;
-  const convRate = contacted > 0 ? ((renewed / contacted) * 100).toFixed(1) : 0;
-  const quoteRate = contacted > 0 ? (((quoted + renewed) / contacted) * 100).toFixed(1) : 0;
+  // KPI counts
+  const total   = customers.length;
+  const pending = customers.filter(c => c.status==="Pending").length;
+  const sent    = customers.filter(c => c.status==="Sent").length;
+  const qreq    = customers.filter(c => c.status==="Quote Requested").length;
+  const qcount  = customers.filter(c => c.status==="Quoted").length;
+  const sentC   = customers.filter(c => c.status==="Sent to Customer").length;
+  const cnr     = customers.filter(c => c.status==="Cover Note Requested").length;
+  const renewed = customers.filter(c => c.status==="Renewed").length;
+  const noResp  = customers.filter(c => c.status==="No Response").length;
+  const contacted = sent + qreq + qcount + sentC + cnr + renewed + noResp;
+  const convRate  = contacted > 0 ? ((renewed/contacted)*100).toFixed(1) : 0;
+  const quoteRate = contacted > 0 ? (((sentC+cnr+renewed)/contacted)*100).toFixed(1) : 0;
 
-  // ── Per SA stats ──────────────────────────────────────────────────────────
+  // SA stats
   const saMap = {};
   customers.forEach(c => {
     const sa = c.sa_name || "Unassigned";
-    if (!saMap[sa]) saMap[sa] = {name:sa, total:0, sent:0, quoted:0, renewed:0, noResp:0, qreq:0};
+    if (!saMap[sa]) saMap[sa] = {name:sa,total:0,sent:0,qreq:0,quoted:0,sentC:0,cnr:0,renewed:0,noResp:0};
     saMap[sa].total++;
-    if (c.status === "Sent") saMap[sa].sent++;
-    else if (c.status === "Quote Requested") saMap[sa].qreq++;
-    else if (c.status === "Quoted") saMap[sa].quoted++;
-    else if (c.status === "Renewed") saMap[sa].renewed++;
-    else if (c.status === "No Response") saMap[sa].noResp++;
+    if (c.status==="Sent") saMap[sa].sent++;
+    else if (c.status==="Quote Requested") saMap[sa].qreq++;
+    else if (c.status==="Quoted") saMap[sa].quoted++;
+    else if (c.status==="Sent to Customer") saMap[sa].sentC++;
+    else if (c.status==="Cover Note Requested") saMap[sa].cnr++;
+    else if (c.status==="Renewed") saMap[sa].renewed++;
+    else if (c.status==="No Response") saMap[sa].noResp++;
   });
   const saList = Object.values(saMap).sort((a,b) => b.renewed - a.renewed);
 
-  // ── Monthly breakdown ─────────────────────────────────────────────────────
-  const monthMap = {};
+  // Monthly stats
+  const mMap = {};
   customers.forEach(c => {
     const key = getMonthKey(getExpiryDate(c.expiry));
-    const label = getMonthLabel(getExpiryDate(c.expiry));
-    if (!monthMap[key]) monthMap[key] = {label, total:0, renewed:0, quoted:0, sent:0, pending:0};
-    monthMap[key].total++;
-    if (c.status === "Renewed") monthMap[key].renewed++;
-    else if (c.status === "Quoted") monthMap[key].quoted++;
-    else if (c.status === "Sent" || c.status === "Quote Requested") monthMap[key].sent++;
-    else if (c.status === "Pending") monthMap[key].pending++;
+    const lbl = getMonthLabel(getExpiryDate(c.expiry));
+    if (!mMap[key]) mMap[key] = {label:lbl,total:0,renewed:0,inProgress:0,pending:0};
+    mMap[key].total++;
+    if (c.status==="Renewed") mMap[key].renewed++;
+    else if (["Quoted","Sent to Customer","Cover Note Requested"].includes(c.status)) mMap[key].inProgress++;
+    else if (c.status==="Pending") mMap[key].pending++;
   });
-  const monthList = Object.entries(monthMap).sort((a,b) => a[0].localeCompare(b[0])).map(([k,v]) => v);
+  const mList = Object.entries(mMap).sort((a,b)=>a[0].localeCompare(b[0])).map(([,v])=>v);
 
-  // ── Render HTML ───────────────────────────────────────────────────────────
+  // Pending SA action
+  const pendingSA = customers.filter(c => c.status==="Quoted" && hasQuote(c));
+
+  // Quotation list
+  const quotedRows = customers.filter(c => hasQuote(c));
+
+  // Status badge colors
+  const SC = {
+    "Pending":"#FEF9C3","Sent":"#DBEAFE","Quote Requested":"#FFEDD5",
+    "Quoted":"#EDE9FE","Sent to Customer":"#F0ABFC",
+    "Cover Note Requested":"#CFFAFE","Renewed":"#DCFCE7","No Response":"#FEE2E2"
+  };
+
   document.getElementById("main-content").innerHTML = `
-    <!-- KPI Cards -->
     <div class="kpi-grid">
-      <div class="kpi-card" style="border-top-color:#16A34A;">
-        <div class="kpi-val" style="color:#16A34A;">${total}</div>
-        <div class="kpi-label">Total Customers</div>
-      </div>
-      <div class="kpi-card" style="border-top-color:#25D366;">
-        <div class="kpi-val" style="color:#25D366;">${renewed}</div>
-        <div class="kpi-label">Renewed</div>
-        <div class="kpi-sub">${convRate}% conversion</div>
-      </div>
-      <div class="kpi-card" style="border-top-color:#D946EF;">
-        <div class="kpi-val" style="color:#D946EF;">${sentToC}</div>
-        <div class="kpi-label">Quote Sent to Customer</div>
-        <div class="kpi-sub">SA sent, awaiting decision</div>
-      </div>
-      <div class="kpi-card" style="border-top-color:#5B21B6;">
-        <div class="kpi-val" style="color:#5B21B6;">${quoted}</div>
-        <div class="kpi-label">Pending SA Action</div>
-        <div class="kpi-sub">Admin done, SA not sent yet</div>
-      </div>
-      <div class="kpi-card" style="border-top-color:#1E40AF;">
-        <div class="kpi-val" style="color:#1E40AF;">${sent}</div>
-        <div class="kpi-label">Reminder Sent</div>
-        <div class="kpi-sub">Awaiting reply</div>
-      </div>
-      <div class="kpi-card" style="border-top-color:#854D0E;">
-        <div class="kpi-val" style="color:#854D0E;">${pending}</div>
-        <div class="kpi-label">Pending</div>
-        <div class="kpi-sub">Not contacted</div>
-      </div>
-      <div class="kpi-card" style="border-top-color:#991B1B;">
-        <div class="kpi-val" style="color:#991B1B;">${noResp}</div>
-        <div class="kpi-label">No Response</div>
-        <div class="kpi-sub">After follow up</div>
-      </div>
+      <div class="kpi-card" style="border-top-color:#16A34A;"><div class="kpi-val" style="color:#16A34A;">${total}</div><div class="kpi-label">Total</div></div>
+      <div class="kpi-card" style="border-top-color:#25D366;"><div class="kpi-val" style="color:#25D366;">${renewed}</div><div class="kpi-label">Renewed</div><div class="kpi-sub">${convRate}% conversion</div></div>
+      <div class="kpi-card" style="border-top-color:#D946EF;"><div class="kpi-val" style="color:#D946EF;">${sentC}</div><div class="kpi-label">Sent to Customer</div></div>
+      <div class="kpi-card" style="border-top-color:#5B21B6;"><div class="kpi-val" style="color:#5B21B6;">${qcount}</div><div class="kpi-label">Pending SA Action</div><div class="kpi-sub">Admin done, not sent yet</div></div>
+      <div class="kpi-card" style="border-top-color:#FB923C;"><div class="kpi-val" style="color:#FB923C;">${qreq}</div><div class="kpi-label">Quote Requested</div></div>
+      <div class="kpi-card" style="border-top-color:#1E40AF;"><div class="kpi-val" style="color:#1E40AF;">${sent}</div><div class="kpi-label">Reminder Sent</div></div>
+      <div class="kpi-card" style="border-top-color:#854D0E;"><div class="kpi-val" style="color:#854D0E;">${pending}</div><div class="kpi-label">Pending</div></div>
+      <div class="kpi-card" style="border-top-color:#991B1B;"><div class="kpi-val" style="color:#991B1B;">${noResp}</div><div class="kpi-label">No Response</div></div>
     </div>
 
-    <!-- Charts -->
     <div class="charts-grid">
-      <div class="chart-card">
-        <div class="chart-title">📊 Overall Status Breakdown</div>
-        <canvas id="statusChart" height="220"></canvas>
-      </div>
-      <div class="chart-card">
-        <div class="chart-title">📅 Monthly Renewal Progress</div>
-        <canvas id="monthChart" height="220"></canvas>
-      </div>
+      <div class="chart-card"><div class="chart-title">📊 Status Breakdown</div><canvas id="statusChart" height="220"></canvas></div>
+      <div class="chart-card"><div class="chart-title">📅 Monthly Progress</div><canvas id="monthChart" height="220"></canvas></div>
     </div>
 
-    <!-- SA Performance Table -->
     <div class="table-card">
       <div class="table-title">👤 SA Performance</div>
       <table>
-        <thead>
-          <tr>
-            <th>SA Name</th>
-            <th>Total</th>
-            <th>Sent</th>
-            <th>Quoted</th>
-            <th>Renewed</th>
-            <th>No Response</th>
-            <th>Conversion Rate</th>
-          </tr>
-        </thead>
+        <thead><tr><th>SA</th><th>Total</th><th>Sent</th><th>Quote Req</th><th>Quoted</th><th>Sent to Cust</th><th>Renewed</th><th>No Response</th><th>Conversion</th></tr></thead>
         <tbody>
           ${saList.map(sa => {
-            const saContacted = sa.sent + sa.qreq + sa.quoted + sa.renewed + sa.noResp;
-            const rate = saContacted > 0 ? ((sa.renewed / saContacted) * 100).toFixed(1) : 0;
+            const c2 = sa.sent+sa.qreq+sa.quoted+sa.sentC+sa.cnr+sa.renewed+sa.noResp;
+            const r2 = c2>0 ? ((sa.renewed/c2)*100).toFixed(1) : 0;
             return `<tr>
               <td><strong>${sa.name}</strong></td>
               <td>${sa.total}</td>
-              <td><span class="badge badge-sent">${sa.sent}</span></td>
-              <td><span class="badge badge-quoted">${sa.quoted}</span> ${sa.qreq > 0 ? `<span class="badge" style="background:#FFEDD5;color:#9A3412;">${sa.qreq} waiting admin</span>` : ""}</td>
-              <td><span class="badge badge-renewed">${sa.renewed}</span></td>
-              <td><span class="badge badge-nr">${sa.noResp}</span></td>
-              <td>
-                <strong>${rate}%</strong>
-                <div class="rate-bar"><div class="rate-fill" style="width:${rate}%;"></div></div>
-              </td>
+              <td><span class="badge" style="background:#DBEAFE;color:#1E40AF;">${sa.sent}</span></td>
+              <td><span class="badge" style="background:#FFEDD5;color:#9A3412;">${sa.qreq}</span></td>
+              <td><span class="badge" style="background:#EDE9FE;color:#5B21B6;">${sa.quoted}</span></td>
+              <td><span class="badge" style="background:#F0ABFC;color:#6B21A8;">${sa.sentC}</span></td>
+              <td><span class="badge" style="background:#DCFCE7;color:#166534;">${sa.renewed}</span></td>
+              <td><span class="badge" style="background:#FEE2E2;color:#991B1B;">${sa.noResp}</span></td>
+              <td><strong>${r2}%</strong><div class="rate-bar"><div class="rate-fill" style="width:${r2}%;"></div></div></td>
             </tr>`;
           }).join("")}
         </tbody>
       </table>
     </div>
 
-    <!-- Monthly Breakdown Table -->
     <div class="table-card">
       <div class="table-title">📅 Monthly Breakdown</div>
       <table>
-        <thead>
-          <tr>
-            <th>Month</th>
-            <th>Total</th>
-            <th>Pending</th>
-            <th>Sent/Quoted</th>
-            <th>Renewed</th>
-            <th>Success Rate</th>
-          </tr>
-        </thead>
+        <thead><tr><th>Month</th><th>Total</th><th>Pending</th><th>In Progress</th><th>Renewed</th><th>Success Rate</th></tr></thead>
         <tbody>
-          ${monthList.map(m => {
-            const mRate = m.total > 0 ? ((m.renewed / m.total) * 100).toFixed(1) : 0;
+          ${mList.map(m => {
+            const r3 = m.total>0 ? ((m.renewed/m.total)*100).toFixed(1) : 0;
             return `<tr>
               <td><strong>${m.label}</strong></td>
               <td>${m.total}</td>
-              <td><span class="badge badge-pending">${m.pending}</span></td>
-              <td><span class="badge badge-sent">${m.sent + m.quoted}</span></td>
-              <td><span class="badge badge-renewed">${m.renewed}</span></td>
-              <td>
-                <strong>${mRate}%</strong>
-                <div class="rate-bar"><div class="rate-fill" style="width:${mRate}%;"></div></div>
-              </td>
+              <td><span class="badge" style="background:#FEF9C3;color:#854D0E;">${m.pending}</span></td>
+              <td><span class="badge" style="background:#DBEAFE;color:#1E40AF;">${m.inProgress}</span></td>
+              <td><span class="badge" style="background:#DCFCE7;color:#166534;">${m.renewed}</span></td>
+              <td><strong>${r3}%</strong><div class="rate-bar"><div class="rate-fill" style="width:${r3}%;"></div></div></td>
             </tr>`;
           }).join("")}
         </tbody>
       </table>
     </div>
 
-    <!-- Pending SA Action Table -->
-    <div class="table-card" id="pending-sa-card" style="border-top: 3px solid #FB923C;">
-      <div class="table-title">⚠️ Pending SA Action — Admin Prepared Quote, SA Has Not Sent Yet</div>
-      <div id="pending-sa-list"></div>
+    <div class="table-card" style="border-top:3px solid #FB923C;">
+      <div class="table-title">⚠️ Pending SA Action — Quote Ready But Not Sent</div>
+      ${pendingSA.length === 0
+        ? '<div style="text-align:center;padding:20px;color:#16A34A;font-weight:600;">✅ All quotes sent to customers!</div>'
+        : `<table>
+            <thead><tr><th>Customer</th><th>Plate</th><th>Expiry</th><th>SA</th><th>Remarks</th></tr></thead>
+            <tbody>${pendingSA.map(c => `<tr>
+              <td><strong>${c.name}</strong></td><td>${c.plate||'-'}</td>
+              <td>${getExpiryDate(c.expiry)||'-'}</td>
+              <td><span class="badge" style="background:#DBEAFE;color:#1E40AF;">${c.sa_name||'Unassigned'}</span></td>
+              <td style="color:#94A3B8;font-size:12px;">${c.remarks||'-'}</td>
+            </tr>`).join("")}</tbody>
+          </table>`
+      }
     </div>
 
-    <!-- Quotation Report Table -->
-    <div class="table-card" style="border-top: 3px solid #5B21B6;">
+    <div class="table-card" style="border-top:3px solid #5B21B6;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
-        <div class="table-title" style="margin-bottom:0;">💰 Quotation Report — All Premiums Prepared by Admin</div>
-        <button onclick="exportToExcel()" style="background:#166534;color:white;border:none;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;">⬇️ Export to Excel</button>
+        <div class="table-title" style="margin-bottom:0;">💰 Quotation Report (${quotedRows.length} customers)</div>
+        <button class="btn-export" onclick="exportCSV()">⬇️ Export to Excel</button>
       </div>
-      <div id="quotation-table"></div>
+      ${quotedRows.length === 0
+        ? '<div class="empty">No quotations prepared yet.</div>'
+        : `<table>
+            <thead><tr><th>Customer</th><th>Plate</th><th>Expiry</th><th>SA</th><th>Sum Insured</th><th>NCD</th><th>Zurich</th><th>Sompo</th><th>Generali</th><th>Etiqa</th><th>Allianz</th><th>Confirmed</th><th>Status</th></tr></thead>
+            <tbody>${quotedRows.map(c => `<tr>
+              <td><strong>${c.name}</strong></td>
+              <td>${c.plate||'-'}</td>
+              <td>${getExpiryDate(c.expiry)||'-'}</td>
+              <td>${c.sa_name||'-'}</td>
+              <td>${c.suminsured||'-'}</td>
+              <td>${c.ncd||'-'}</td>
+              <td>${c.zurich ? 'RM '+cleanNum(c.zurich).toFixed(2):'-'}</td>
+              <td>${c.sompo ? 'RM '+cleanNum(c.sompo).toFixed(2):'-'}</td>
+              <td>${c.generali ? 'RM '+cleanNum(c.generali).toFixed(2):'-'}</td>
+              <td>${c.etiqa ? 'RM '+cleanNum(c.etiqa).toFixed(2):'-'}</td>
+              <td>${c.allianz ? 'RM '+cleanNum(c.allianz).toFixed(2):'-'}</td>
+              <td>${c.confirmed_insurer ? '<strong style="color:#166534;">'+c.confirmed_insurer+'</strong>':'-'}</td>
+              <td><span class="badge" style="background:${SC[c.status]||'#F1F5F9'};color:#1E293B;">${c.status}</span></td>
+            </tr>`).join("")}</tbody>
+          </table>`
+      }
     </div>
 
-    <div class="footer">Proton Melinau Auto Likas · Renewal Performance Dashboard · Data from Google Sheets</div>
+    <div class="footer">Proton Melinau Auto Likas · Renewal Performance Dashboard</div>
   `;
 
-  // ── Pending SA Action List ───────────────────────────────────────────────
-  const pendingSA = customers.filter(c => c.status === "Quoted");
-  const pendingEl = document.getElementById("pending-sa-list");
-  if (pendingEl) {
-    if (pendingSA.length === 0) {
-      pendingEl.innerHTML = '<div style="text-align:center;padding:20px;color:#16A34A;font-weight:600;">✅ All quotes have been sent to customers!</div>';
-    } else {
-      pendingEl.innerHTML = `<table>
-        <thead><tr>
-          <th>Customer</th><th>Plate</th><th>Expiry</th><th>SA</th><th>Remarks</th>
-        </tr></thead>
-        <tbody>
-          ${pendingSA.map(c => `<tr>
-            <td><strong>${c.name}</strong></td>
-            <td>${c.plate||'-'}</td>
-            <td>${getExpiryDate(c.expiry)||'-'}</td>
-            <td><span class="badge badge-sent">${c.sa_name||'Unassigned'}</span></td>
-            <td style="color:#94A3B8;font-size:12px;">${c.remarks||'-'}</td>
-          </tr>`).join("")}
-        </tbody>
-      </table>`;
-    }
-  }
-
-  // ── Quotation Report ─────────────────────────────────────────────────────
-  const quotedList = customers.filter(c => 
-    [c.zurich, c.sompo, c.generali, c.etiqa, c.allianz].some(v => v && cleanNumber(v) > 0)
-  );
-  
-  const quotationEl = document.getElementById("quotation-table");
-  if (quotationEl) {
-    if (quotedList.length === 0) {
-      quotationEl.innerHTML = '<div style="text-align:center;padding:20px;color:#94A3B8;">No quotations prepared yet.</div>';
-    } else {
-      quotationEl.innerHTML = `
-        <div style="font-size:12px;color:#64748B;margin-bottom:8px;">Total: <strong>${quotedList.length} quotations</strong> prepared</div>
-        <div style="overflow-x:auto;">
-        <table>
-          <thead><tr>
-            <th>Customer</th>
-            <th>Plate</th>
-            <th>Expiry</th>
-            <th>SA</th>
-            <th>Sum Insured</th>
-            <th>NCD</th>
-            <th>Zurich</th>
-            <th>Sompo</th>
-            <th>Generali</th>
-            <th>Etiqa</th>
-            <th>Allianz</th>
-            <th>Confirmed</th>
-            <th>Status</th>
-          </tr></thead>
-          <tbody>
-            ${quotedList.map(c => {
-              const sm = {
-                "Pending":"#FEF9C3","Sent":"#DBEAFE","Quote Requested":"#FFEDD5",
-                "Quoted":"#EDE9FE","Sent to Customer":"#F0ABFC",
-                "Cover Note Requested":"#CFFAFE","Renewed":"#DCFCE7","No Response":"#FEE2E2"
-              };
-              return `<tr>
-                <td><strong>${c.name}</strong></td>
-                <td>${c.plate||'-'}</td>
-                <td>${getExpiryDate(c.expiry)||'-'}</td>
-                <td>${c.sa_name||'-'}</td>
-                <td>${c.suminsured||'-'}</td>
-                <td>${c.ncd||'-'}</td>
-                <td>${c.zurich ? 'RM '+cleanNumber(c.zurich).toFixed(2) : '-'}</td>
-                <td>${c.sompo ? 'RM '+cleanNumber(c.sompo).toFixed(2) : '-'}</td>
-                <td>${c.generali ? 'RM '+cleanNumber(c.generali).toFixed(2) : '-'}</td>
-                <td>${c.etiqa ? 'RM '+cleanNumber(c.etiqa).toFixed(2) : '-'}</td>
-                <td>${c.allianz ? 'RM '+cleanNumber(c.allianz).toFixed(2) : '-'}</td>
-                <td>${c.confirmed_insurer ? '<strong style="color:#166534;">'+c.confirmed_insurer+'</strong>' : '-'}</td>
-                <td><span class="badge" style="background:${sm[c.status]||'#F1F5F9'};color:#1E293B;">${c.status||'Pending'}</span></td>
-              </tr>`;
-            }).join("")}
-          </tbody>
-        </table>
-        </div>`;
-    }
-  }
-
-  // ── Draw Charts ───────────────────────────────────────────────────────────
+  // Draw charts
   try {
-  // Destroy old charts if they exist
-  Object.values(charts).forEach(ch => { try { ch.destroy(); } catch(e) {} });
-  charts = {};
+    Object.values(chartObjs).forEach(ch => { try { ch.destroy(); } catch(e){} });
+    chartObjs = {};
+    const sCtx = document.getElementById("statusChart").getContext("2d");
+    chartObjs.status = new Chart(sCtx, {
+      type:"doughnut",
+      data:{
+        labels:["Pending","Sent","Quote Req","Quoted","Sent to Cust","Cover Note Req","Renewed","No Response"],
+        datasets:[{data:[pending,sent,qreq,qcount,sentC,cnr,renewed,noResp],
+          backgroundColor:["#FDE047","#93C5FD","#FB923C","#A78BFA","#F0ABFC","#67E8F9","#86EFAC","#FCA5A5"],
+          borderWidth:2,borderColor:"#fff"}]
+      },
+      options:{responsive:true,plugins:{legend:{position:"bottom",labels:{font:{size:10},padding:8}}}}
+    });
+    const mCtx = document.getElementById("monthChart").getContext("2d");
+    chartObjs.month = new Chart(mCtx, {
+      type:"bar",
+      data:{
+        labels:mList.map(m=>m.label),
+        datasets:[
+          {label:"Renewed",data:mList.map(m=>m.renewed),backgroundColor:"#86EFAC"},
+          {label:"In Progress",data:mList.map(m=>m.inProgress),backgroundColor:"#93C5FD"},
+          {label:"Pending",data:mList.map(m=>m.pending),backgroundColor:"#FDE047"},
+        ]
+      },
+      options:{responsive:true,scales:{x:{stacked:true},y:{stacked:true,beginAtZero:true,ticks:{stepSize:1}}},
+        plugins:{legend:{position:"bottom",labels:{font:{size:11},padding:10}}}}
+    });
+  } catch(e) { console.warn("Chart error:", e); }
+}
 
-  // Status donut chart
-  const sCtx = document.getElementById("statusChart").getContext("2d");
-  charts.status = new Chart(sCtx, {
-    type: "doughnut",
-    data: {
-      labels: ["Pending","Sent","Quote Requested","Quoted","Sent to Customer","Renewed","No Response"],
-      datasets: [{
-        data: [pending, sent, qreq, quoted, sentToC, renewed, noResp],
-        backgroundColor: ["#FDE047","#93C5FD","#FB923C","#A78BFA","#F0ABFC","#86EFAC","#FCA5A5"],
-        borderWidth: 2, borderColor: "#fff"
-      }]
-    },
-    options: {
-      responsive: true, maintainAspectRatio: true,
-      plugins: { legend: { position: "bottom", labels: { font: { size: 11 }, padding: 10 } } }
-    }
-  });
-
-  // Monthly bar chart
-  const mCtx = document.getElementById("monthChart").getContext("2d");
-  charts.month = new Chart(mCtx, {
-    type: "bar",
-    data: {
-      labels: monthList.map(m => m.label),
-      datasets: [
-        { label: "Renewed", data: monthList.map(m => m.renewed), backgroundColor: "#86EFAC" },
-        { label: "In Progress", data: monthList.map(m => m.sent + m.quoted), backgroundColor: "#93C5FD" },
-        { label: "Pending", data: monthList.map(m => m.pending), backgroundColor: "#FDE047" },
-      ]
-    },
-    options: {
-      responsive: true, maintainAspectRatio: true,
-      scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true, ticks: { stepSize: 1 } } },
-      plugins: { legend: { position: "bottom", labels: { font: { size: 11 }, padding: 10 } } }
-    }
-  });
-  } catch(chartErr) {
-    console.warn("Chart.js not loaded yet, skipping charts:", chartErr);
-    document.getElementById("statusChart").parentElement.innerHTML = '<div style="text-align:center;padding:20px;color:#94A3B8;font-size:13px;">Charts unavailable — data loaded successfully above</div>';
-    document.getElementById("monthChart").parentElement.innerHTML = '';
-  }
+function exportCSV() {
+  const rows = customers.filter(c => hasQuote(c));
+  if (!rows.length) { alert("No quotation data to export."); return; }
+  const headers = ["Customer Name","Plate","Expiry","SA Name","Sum Insured","NCD","Zurich","Sompo","Generali","Etiqa","Allianz","Confirmed Insurer","Status"];
+  const data = rows.map(c => [
+    c.name, c.plate, getExpiryDate(c.expiry), c.sa_name,
+    c.suminsured, c.ncd,
+    c.zurich?cleanNum(c.zurich).toFixed(2):"",
+    c.sompo?cleanNum(c.sompo).toFixed(2):"",
+    c.generali?cleanNum(c.generali).toFixed(2):"",
+    c.etiqa?cleanNum(c.etiqa).toFixed(2):"",
+    c.allianz?cleanNum(c.allianz).toFixed(2):"",
+    c.confirmed_insurer||"", c.status
+  ]);
+  const csv = [headers,...data].map(r=>r.map(v=>`"${(v||"").toString().replace(/"/g,'""')}"`).join(",")).join("\n");
+  const blob = new Blob([csv],{type:"text/csv;charset=utf-8;"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href=url; a.download="Quotation_Report_"+new Date().toLocaleDateString().replace(/\//g,"-")+".csv";
+  a.click(); URL.revokeObjectURL(url);
 }
 
 fetchData();
