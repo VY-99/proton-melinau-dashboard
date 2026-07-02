@@ -125,13 +125,13 @@ function cleanNumber(val) {
 
 // ── Export Quotation Report to Excel (CSV) ────────────────────────────────────
 function exportToExcel() {
-  const quoted = customers.filter(c =>
+  const quotedList2 = customers.filter(c =>
     [c.zurich, c.sompo, c.generali, c.etiqa, c.allianz].some(v => v && cleanNumber(v) > 0)
   );
-  if (!quoted.length) { alert("No quotation data to export."); return; }
+  if (!quotedList2.length) { alert("No quotation data to export."); return; }
 
   const headers = ["Customer Name","Plate","Expiry","SA Name","Sum Insured","NCD","Zurich","Sompo","Generali","Etiqa","Allianz","Confirmed Insurer","Status"];
-  const rows = quoted.map(c => [
+  const rows = quotedList2.map(c => [
     c.name, c.plate, getExpiryDate(c.expiry), c.sa_name,
     c.suminsured, c.ncd,
     c.zurich ? cleanNumber(c.zurich).toFixed(2) : "",
@@ -290,8 +290,8 @@ function render() {
         </thead>
         <tbody>
           ${saList.map(sa => {
-            const contacted = sa.sent + sa.qreq + sa.quoted + sa.renewed + sa.noResp;
-            const rate = contacted > 0 ? ((sa.renewed / contacted) * 100).toFixed(1) : 0;
+            const saContacted = sa.sent + sa.qreq + sa.quoted + sa.renewed + sa.noResp;
+            const rate = saContacted > 0 ? ((sa.renewed / saContacted) * 100).toFixed(1) : 0;
             return `<tr>
               <td><strong>${sa.name}</strong></td>
               <td>${sa.total}</td>
@@ -300,8 +300,8 @@ function render() {
               <td><span class="badge badge-renewed">${sa.renewed}</span></td>
               <td><span class="badge badge-nr">${sa.noResp}</span></td>
               <td>
-                <strong>${rate}%</strong>
-                <div class="rate-bar"><div class="rate-fill" style="width:${rate}%;"></div></div>
+                <strong>${mRate}%</strong>
+                <div class="rate-bar"><div class="rate-fill" style="width:${mRate}%;"></div></div>
               </td>
             </tr>`;
           }).join("")}
@@ -325,7 +325,7 @@ function render() {
         </thead>
         <tbody>
           ${monthList.map(m => {
-            const rate = m.total > 0 ? ((m.renewed / m.total) * 100).toFixed(1) : 0;
+            const mRate = m.total > 0 ? ((m.renewed / m.total) * 100).toFixed(1) : 0;
             return `<tr>
               <td><strong>${m.label}</strong></td>
               <td>${m.total}</td>
@@ -333,8 +333,8 @@ function render() {
               <td><span class="badge badge-sent">${m.sent + m.quoted}</span></td>
               <td><span class="badge badge-renewed">${m.renewed}</span></td>
               <td>
-                <strong>${rate}%</strong>
-                <div class="rate-bar"><div class="rate-fill" style="width:${rate}%;"></div></div>
+                <strong>${mRate}%</strong>
+                <div class="rate-bar"><div class="rate-fill" style="width:${mRate}%;"></div></div>
               </td>
             </tr>`;
           }).join("")}
@@ -385,17 +385,17 @@ function render() {
   }
 
   // ── Quotation Report ─────────────────────────────────────────────────────
-  const quoted = customers.filter(c => 
+  const quotedList = customers.filter(c => 
     [c.zurich, c.sompo, c.generali, c.etiqa, c.allianz].some(v => v && cleanNumber(v) > 0)
   );
   
   const quotationEl = document.getElementById("quotation-table");
   if (quotationEl) {
-    if (quoted.length === 0) {
+    if (quotedList.length === 0) {
       quotationEl.innerHTML = '<div style="text-align:center;padding:20px;color:#94A3B8;">No quotations prepared yet.</div>';
     } else {
       quotationEl.innerHTML = `
-        <div style="font-size:12px;color:#64748B;margin-bottom:8px;">Total: <strong>${quoted.length} quotations</strong> prepared</div>
+        <div style="font-size:12px;color:#64748B;margin-bottom:8px;">Total: <strong>${quotedList.length} quotations</strong> prepared</div>
         <div style="overflow-x:auto;">
         <table>
           <thead><tr>
@@ -414,7 +414,7 @@ function render() {
             <th>Status</th>
           </tr></thead>
           <tbody>
-            ${quoted.map(c => {
+            ${quotedList.map(c => {
               const sm = {
                 "Pending":"#FEF9C3","Sent":"#DBEAFE","Quote Requested":"#FFEDD5",
                 "Quoted":"#EDE9FE","Sent to Customer":"#F0ABFC",
