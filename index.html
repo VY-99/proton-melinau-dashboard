@@ -58,7 +58,6 @@ tr:hover td { background: #F8FAFC; }
 <script>
 const API_KEY  = "AIzaSyAzX-jkMLLokqyXcQCgnrC8XOgJY5esXu8";
 const SHEET_ID = "1rXpbGSiyByQZk8QMmViZ4n5RFEMaJm3MBY-QG7-5luI";
-const SHEET    = "CUSTOMER DATA";
 const BASE     = `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}`;
 let customers = [];
 let chartObjs = {};
@@ -98,23 +97,41 @@ function hasQuote(c) {
   return [c.zurich,c.sompo,c.generali,c.etiqa,c.allianz].some(v => v && cleanNum(v) > 0);
 }
 
-async function fetchData() {
-  document.getElementById("main-content").innerHTML = '<div class="empty">⏳ Loading data from Google Sheets...</div>';
+async function getSheetTabs() {
   try {
-    const range = encodeURIComponent(`${SHEET}!A1:P300`);
+    const res = await fetch(`${BASE}?key=${API_KEY}&fields=sheets.properties.title`);
+    const data = await res.json();
+    if (data.error) return ["CUSTOMER DATA"];
+    return data.sheets.map(s => s.properties.title);
+  } catch(e) { return ["CUSTOMER DATA"]; }
+}
+
+async function fetchOneSheet(sheetName) {
+  try {
+    const range = encodeURIComponent(`${sheetName}!A1:P300`);
     const res = await fetch(`${BASE}/values/${range}?key=${API_KEY}&valueRenderOption=FORMATTED_VALUE`);
     const data = await res.json();
-    if (data.error) throw new Error(data.error.message);
+    if (data.error) return [];
     const rows = data.values || [];
-    if (rows.length < 2) { customers = []; render(); return; }
+    if (rows.length < 2) return [];
     const hdrs = rows[0].map(h => h.toLowerCase().trim());
-    customers = rows.slice(1).map((row,i) => {
-      const obj = { _row: i+2 };
+    if (!hdrs.includes("name")) return [];
+    return rows.slice(1).map((row,i) => {
+      const obj = { _row: i+2, _sheet: sheetName };
       hdrs.forEach((h,j) => obj[h] = row[j] || "");
       if (!obj.status) obj.status = "Pending";
       return obj;
     }).filter(r => r.name);
-    document.getElementById("last-updated").textContent = "Last updated: " + new Date().toLocaleTimeString();
+  } catch(e) { return []; }
+}
+
+async function fetchData() {
+  document.getElementById("main-content").innerHTML = '<div class="empty">⏳ Loading data from all sheets...</div>';
+  try {
+    const tabs = await getSheetTabs();
+    const allData = await Promise.all(tabs.map(tab => fetchOneSheet(tab)));
+    customers = allData.flat();
+    document.getElementById("last-updated").textContent = "Last updated: " + new Date().toLocaleTimeString() + " (" + tabs.length + " sheets, " + customers.length + " customers)";
     render();
   } catch(e) {
     document.getElementById("main-content").innerHTML = `<div class="empty">❌ Failed to load: ${e.message}</div>`;
